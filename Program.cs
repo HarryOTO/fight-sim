@@ -97,9 +97,14 @@ while (!Raylib.WindowShouldClose())
     });
     UpdateGroup(minions, enemies, null, dt, frame, null);
 
-    if (Raylib.GetTime() - LastSpawnTime > 1)
+    if (Raylib.GetTime() - LastSpawnTime > 5)
     {
-        enemies.Add(Swordsman.newDefaultSwordsman(Rand.Next(2000), Rand.Next(1200)));
+        int x = Rand.Next(1800) + 100;
+        int y = Rand.Next(1000) + 100;
+        for (int i = 0; i <= Raylib.GetTime() / 10; i++)
+        {
+            enemies.Add(Swordsman.newDefaultSwordsman(x += Rand.Next(100) - 50, y += Rand.Next(100) - 50));
+        }
         LastSpawnTime = Raylib.GetTime();
     }
 
